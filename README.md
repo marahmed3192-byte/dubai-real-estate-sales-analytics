@@ -1,6 +1,6 @@
 # Dubai Real Estate Sales Analytics
 
-An end-to-end business intelligence project using SQL Server, Excel and Power BI, demonstrating data quality validation, dimensional modelling, DAX calculations, interactive reporting and business insights.
+An end-to-end Business Intelligence project using SQL Server, Microsoft Excel and Power BI, demonstrating data quality validation, business analysis, dimensional modelling, DAX calculations, interactive reporting and business insights.
 
 ## Project Overview
 
@@ -13,7 +13,7 @@ Over 1.37 million source records were processed to develop interactive analytica
 - Monitor real estate sales performance across Dubai.
 - Analyse monthly and yearly transaction trends.
 - Evaluate year-over-year and month-over-month growth.
-- Identify high-performing areas and property categories.
+- Identify high-performing geographical areas and property categories.
 - Analyse average transaction values and sales contribution.
 - Enable interactive area-level performance analysis.
 - Improve reporting reliability through data quality validation.
@@ -24,11 +24,11 @@ Over 1.37 million source records were processed to develop interactive analytica
 |---|---|
 | SQL Server | Data storage and validation |
 | T-SQL | Business analysis and reporting views |
-| Excel | Interactive dashboards and Pivot Tables |
+| Microsoft Excel | Interactive dashboards and Pivot Tables |
 | Power Query | Data cleaning and transformation |
 | Power BI | Business intelligence and visualisation |
 | DAX | KPI calculations and time intelligence |
-| GitHub | Project documentation |
+| GitHub | Project documentation and version management |
 
 ## Dataset Overview
 
@@ -44,7 +44,26 @@ Over 1.37 million source records were processed to develop interactive analytica
 
 The dataset includes transaction dates, property classifications, geographical areas, transaction values, property sizes, parking availability and registration information.
 
-The underlying data is attributed to Dubai Land Department. The exact download source and redistribution permissions require confirmation.
+### Data Source and License
+
+The following dataset has been identified as the likely matching source based on the filename, record count and snapshot date.
+
+- **Dataset:** Dubai Real Estate Sales Transactions (DLD, 2004–2026)
+- **Publisher:** [Dubai Real Estate Data](https://www.dubairealestatedata.com)
+- **Original source:** [Dubai Land Department Open Data](https://dubailand.gov.ae/en/open-data/real-estate-data/) via Dubai Pulse
+- **Dataset platform:** [Hugging Face](https://huggingface.co/datasets/dubairealestatedata/dubai-real-estate-sales-transactions)
+- **Dataset version:** 5 October 2026
+- **Reported license:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
+
+The exact source version and applicable redistribution license have not been independently verified.
+
+### Data Attribution
+
+Dubai Real Estate Data (dubairealestatedata.com), based on Dubai Land Department open data.
+
+The original dataset was imported into SQL Server, validated, filtered, transformed and aggregated for analytical reporting using SQL, Excel and Power BI.
+
+This project was independently developed for educational and portfolio purposes and is not affiliated with or endorsed by Dubai Land Department.
 
 ## Project Architecture
 
@@ -80,7 +99,7 @@ Dubai Real Estate CSV Dataset
 
 The raw dataset was imported into SQL Server while preserving the original source records.
 
-Data quality checks included:
+### Data Quality Checks
 
 - Duplicate transaction identification
 - Missing transaction IDs
@@ -96,13 +115,15 @@ Data quality checks included:
 - Missing room information
 - Parking and registration flag validation
 
-The raw data was preserved to maintain source integrity and traceability.
+The raw data was preserved to maintain source integrity and traceability. Data quality issues were identified before downstream reporting and analysis.
 
 [View SQL Data Quality Checks](SQL/01_Data_Quality_Checks.sql)
 
 ## 2. SQL Business Analysis
 
-SQL queries were developed to analyse business performance using:
+SQL queries were developed to analyse business performance and identify meaningful transaction patterns.
+
+### SQL Concepts Implemented
 
 - Common Table Expressions (CTEs)
 - Aggregate functions
@@ -119,7 +140,8 @@ SQL queries were developed to analyse business performance using:
 
 - Monthly sales performance
 - Monthly transaction volumes
-- Month-over-month growth
+- Month-over-month sales growth
+- Month-over-month transaction growth
 - Top-performing geographical areas
 - Property type sales contribution
 - Average transaction values
@@ -129,12 +151,14 @@ SQL queries were developed to analyse business performance using:
 
 ### Reporting Views
 
-- vw_sales_details
-- vw_MonthlySalesSummary
-- vw_PropertyTypeSummary
-- vw_PropertyTypeSummary_Recent
+| View Name | Purpose |
+|---|---|
+| vw_sales_details | Transaction-level reporting |
+| vw_MonthlySalesSummary | Monthly sales and transaction analysis |
+| vw_PropertyTypeSummary | Property type performance analysis |
+| vw_PropertyTypeSummary_Recent | Property type analysis from 2020 onwards |
 
-These views provide a reusable reporting layer for Excel and Power BI.
+These views provide a reusable reporting layer for Excel and Power BI, reducing the need to recreate reporting queries across different analytical tools.
 
 [View SQL Reporting Views](SQL/03_Reporting_Views.sql)
 
@@ -142,11 +166,12 @@ These views provide a reusable reporting layer for Excel and Power BI.
 
 An interactive Excel dashboard was developed using SQL Server as the data source.
 
-### Features
+### Excel Features
 
 - SQL Server connectivity
 - Power Query
-- Pivot Tables and Pivot Charts
+- Pivot Tables
+- Pivot Charts
 - GETPIVOTDATA
 - Interactive year slicer
 - Dynamic KPI cards
@@ -154,6 +179,13 @@ An interactive Excel dashboard was developed using SQL Server as the data source
 - Property type performance
 - Year-over-year growth analysis
 - Business insights
+
+### Dashboard KPIs
+
+- Total Sales Value
+- Total Transactions
+- Average Transaction Value
+- Distinct Property Types
 
 ![Excel Dashboard](Screenshot/Excel_Dashboard.png)
 
@@ -171,8 +203,9 @@ A star schema was developed to support analytical reporting and structured filte
 - Dim_Area
 - Dim_Property_Type
 
-### Modelling Features
+### Data Modelling Features
 
+- Star schema architecture
 - One-to-many relationships
 - Single-direction filtering
 - Dedicated date dimension
@@ -182,24 +215,28 @@ A star schema was developed to support analytical reporting and structured filte
 - Query folding
 - Disconnected parameter tables
 
+The dimensional model separates transaction-level data from descriptive attributes, supporting reusable calculations and structured filtering.
+
 ![Star Schema](Screenshot/Star_Schema.png)
 
 ## 5. DAX Calculations
 
-DAX measures were developed to support dynamic business reporting.
+DAX measures were developed to support dynamic business reporting and time-based performance analysis.
 
 ### Key Measures
 
-- Total Sales Value
-- Total Transactions
-- Average Transaction Value
-- Previous Year Sales
-- Previous Month Sales
-- Year-over-Year Sales Growth
-- Month-over-Month Sales Growth
-- Sales Contribution Percentage
-- Dynamic Area Ranking
-- Dynamic Visual Titles
+| Measure | Business Purpose |
+|---|---|
+| Total Sales Value | Measure overall transaction value |
+| Total Transactions | Measure transaction volume |
+| Average Transaction Value | Evaluate average transaction size |
+| Previous Year Sales | Compare historical performance |
+| Previous Month Sales | Compare monthly performance |
+| Year-over-Year Sales Growth | Evaluate annual sales growth |
+| Month-over-Month Sales Growth | Evaluate monthly sales growth |
+| Sales Contribution Percentage | Analyse relative sales contribution |
+| Dynamic Area Ranking | Identify high-performing areas |
+| Dynamic Visual Titles | Display context-aware report titles |
 
 ### DAX Functions and Concepts
 
@@ -213,6 +250,8 @@ DAX measures were developed to support dynamic business reporting.
 - ALLSELECTED
 - Filter context
 - Time intelligence
+- Dynamic measures
+- Field parameters
 
 ## 6. Power BI Dashboard
 
@@ -229,6 +268,7 @@ Features include:
 - Dynamic Top N area analysis
 - Field parameter-based metric selection
 - Sales growth indicators
+- Interactive visual filtering
 
 ![Power BI Main Dashboard](Screenshot/PowerBI_Main_Dashboard.png)
 
@@ -249,6 +289,8 @@ Features include:
 ### Custom Report Tooltip
 
 A dedicated tooltip page was designed to provide additional contextual information without overcrowding the main dashboard.
+
+The tooltip includes sales value, transaction volume and average transaction value.
 
 ![Property Tooltip](Screenshot/Property_Tooltip.png)
 
@@ -275,6 +317,7 @@ Features include:
 | Total Sales Value | AED 2.48 Trillion |
 | Total Transactions | 839,481 |
 | Average Transaction Value | AED 2.95 Million |
+| Property Categories | 4 |
 
 ### 2024 vs 2025 Performance
 
@@ -286,12 +329,29 @@ Features include:
 
 ### Business Findings
 
-- Total sales value increased by approximately 31.24% in 2025 compared with 2024.
-- Transaction volume increased by approximately 19.72%.
-- Average transaction value increased by approximately 9.62%.
-- Sales value grew faster than transaction volume, indicating an increase in average transaction value.
-- The Unit property category contributed approximately 50.8% of total sales value in 2025.
-- Business Bay emerged as a leading area by sales value in 2025.
+**Sales Growth**
+
+Total sales value increased by approximately 31.24% in 2025 compared with 2024.
+
+**Transaction Growth**
+
+Transaction volume increased by approximately 19.72%, indicating increased transaction activity within the analysed dataset.
+
+**Average Transaction Value**
+
+Average transaction value increased by approximately 9.62%.
+
+**Sales Value vs Transaction Volume**
+
+Sales value grew faster than transaction volume, indicating an increase in average transaction value.
+
+**Property Type Contribution**
+
+The Unit property category contributed approximately 50.8% of total sales value in 2025.
+
+**Geographical Performance**
+
+Business Bay emerged as a leading area by sales value in 2025.
 
 These findings are derived from the project dataset and are not independently verified official market statistics.
 
@@ -305,10 +365,15 @@ These findings are derived from the project dataset and are not independently ve
 - Reusable DAX measures
 - Power BI Performance Analyzer
 - Structured data transformations
+- Separation of fact and dimension tables
+
+Power BI Performance Analyzer was used to examine visual execution and DAX query performance.
 
 ### Row-Level Security
 
 A dynamic Row-Level Security configuration was created using a sample user-access mapping table to demonstrate area-based access control.
+
+The configuration was designed to restrict data visibility based on geographical area assignments.
 
 Dummy email addresses were used for demonstration purposes. The security configuration requires further validation.
 
@@ -344,4 +409,61 @@ dubai-real-estate-sales-analytics/
 1. Obtain the original Dubai real estate transaction dataset.
 2. Create a SQL Server database named Sales.
 3. Import the source dataset into dbo.DubaiSales_Raw using appropriate data types.
-4. Execute the data
+4. Execute the data quality validation scripts.
+5. Execute the business analysis scripts.
+6. Create the SQL reporting views.
+7. Connect Excel and Power BI to the SQL Server database.
+8. Update the data source connection if required.
+9. Refresh the reports and validate the results.
+
+The original raw CSV dataset and initial table creation scripts are not included in this repository.
+
+## 11. Project Limitations
+
+- The 2026 dataset contains partial-year information.
+- October 2026 contains incomplete monthly data.
+- Dynamic Row-Level Security requires further validation.
+- Power BI Service deployment and scheduled refresh have not been implemented.
+- Refreshing the reports requires access to the underlying SQL Server database.
+- The original dataset version and applicable redistribution license require independent verification.
+
+## 12. Future Enhancements
+
+- Automated data ingestion
+- Incremental data refresh
+- Power BI Service deployment
+- Scheduled reporting
+- Automated data quality monitoring
+- Sales forecasting
+- Anomaly detection
+
+## 13. Skills Demonstrated
+
+- End-to-end data analytics
+- Data profiling and data quality validation
+- SQL query development
+- Business intelligence reporting
+- Data transformation
+- Dimensional data modelling
+- Advanced Excel reporting
+- DAX calculations
+- Time intelligence
+- Interactive dashboard development
+- Business KPI analysis
+- Performance analysis
+- Data storytelling
+- Technical documentation
+
+## Conclusion
+
+This project demonstrates an end-to-end business intelligence workflow covering data validation, SQL analysis, data transformation, dimensional modelling, DAX calculations, interactive visualisation and business insight generation.
+
+It highlights the ability to work with large transactional datasets, establish reusable reporting layers and translate complex data into meaningful analytical reports that support data-driven business decisions.
+
+## Author
+
+**Maryam Ahmed**
+
+Data Analyst | Power BI | SQL | Advanced Excel
+
+[GitHub Profile](https://github.com/marahmed3192-byte)
